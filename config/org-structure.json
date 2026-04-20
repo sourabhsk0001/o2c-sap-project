@@ -1,0 +1,57 @@
+{
+  "company": "ABC Pvt Ltd",
+  "sapSystem": "S/4HANA 2023",
+  "client": "100",
+  "currency": "INR",
+  "fiscalYear": "April-March",
+  "organizationalStructure": {
+    "companyCode": { "code": "ABC1", "name": "ABC Pvt Ltd", "country": "IN", "currency": "INR" },
+    "salesOrganization": { "code": "SO01", "name": "India Sales", "assignedTo": "ABC1" },
+    "distributionChannel": { "code": "DC01", "name": "Wholesale" },
+    "division": { "code": "DV01", "name": "Electronics" },
+    "salesArea": "SO01/DC01/DV01",
+    "plant": { "code": "PL01", "name": "Mumbai Plant", "assignedTo": "SO01" },
+    "storageLocation": { "code": "SL01", "name": "Main Warehouse", "plant": "PL01" },
+    "shippingPoint": { "code": "SP01", "name": "Mumbai Hub" }
+  },
+  "masterData": {
+    "customer": {
+      "id": "CUST001",
+      "name": "Rajesh Enterprises",
+      "city": "Mumbai",
+      "paymentTerms": "ZB01",
+      "reconciliationAccount": "140000"
+    },
+    "material": {
+      "id": "MAT001",
+      "description": "Laptop 15-inch Pro",
+      "baseUoM": "EA",
+      "materialGroup": "ELECTRONICS",
+      "itemCategoryGroup": "NORM",
+      "valuationClass": "7920"
+    },
+    "pricing": {
+      "conditionType": "PR00",
+      "price": 55000,
+      "currency": "INR",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "pricingProcedure": "RVAA01"
+    }
+  },
+  "documentTypes": {
+    "salesOrder": "OR",
+    "delivery": "LF",
+    "billing": "F2",
+    "inquiry": "IN",
+    "quotation": "QT"
+  },
+  "glAccounts": {
+    "accountsReceivable": "140000",
+    "revenue": "800000",
+    "gstOutputTax": "175000",
+    "costOfGoodsSold": "500000",
+    "finishedGoodsStock": "300000",
+    "bankAccount": "113000"
+  }
+}

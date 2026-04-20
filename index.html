@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SAP SD – Order-to-Cash (O2C) Simulator | ABC Pvt Ltd</title>
+<link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <span class="sap-logo">SAP</span>
+      <span class="nav-title">Sales &amp; Distribution</span>
+      <span class="nav-sep">›</span>
+      <span class="nav-sub">Order-to-Cash Simulator</span>
+    </div>
+    <div class="nav-right">
+      <span class="company-tag">ABC Pvt Ltd</span>
+      <span class="env-tag">Training Client 100</span>
+    </div>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">O2C Process Steps</div>
+      <nav class="step-nav" id="step-nav"></nav>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Document Flow</div>
+      <div class="doc-trail" id="doc-trail">
+        <div class="trail-empty">No documents yet</div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">SAP Tables Reference</div>
+      <div class="table-ref">
+        <div class="tref-row"><span class="tref-table">VBAK</span><span class="tref-desc">Sales order header</span></div>
+        <div class="tref-row"><span class="tref-table">VBAP</span><span class="tref-desc">Sales order item</span></div>
+        <div class="tref-row"><span class="tref-table">LIKP</span><span class="tref-desc">Delivery header</span></div>
+        <div class="tref-row"><span class="tref-table">LIPS</span><span class="tref-desc">Delivery item</span></div>
+        <div class="tref-row"><span class="tref-table">VBRK</span><span class="tref-desc">Billing header</span></div>
+        <div class="tref-row"><span class="tref-table">VBRP</span><span class="tref-desc">Billing item</span></div>
+        <div class="tref-row"><span class="tref-table">KNA1</span><span class="tref-desc">Customer master</span></div>
+        <div class="tref-row"><span class="tref-table">MARA</span><span class="tref-desc">Material master</span></div>
+        <div class="tref-row"><span class="tref-table">VBFA</span><span class="tref-desc">Document flow</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main" id="main-content">
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-inner" id="prog-bar"></div>
+    </div>
+    <div class="progress-label" id="prog-label">Step 1 of 8 &nbsp;·&nbsp; 0% complete</div>
+
+    <!-- STEP PANELS rendered by JS -->
+    <div id="step-panel"></div>
+
+  </main>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>O2C Project Report – SAP SD | ABC Pvt Ltd</title>
+<link rel="stylesheet" href="../assets/style.css"/>
+<style>
+  body { background: #fff; }
+  .report-wrap { max-width: 900px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+  .report-cover { text-align: center; padding: 3rem 2rem; border-bottom: 2px solid var(--navy); margin-bottom: 3rem; }
+  .report-cover .inst { font-size: 13px; color: var(--gray-600); margin-bottom: .5rem; }
+  .report-cover h1 { font-size: 26px; color: var(--navy); font-weight: 700; margin-bottom: .5rem; line-height: 1.3; }
+  .report-cover .sub { font-size: 15px; color: var(--blue); margin-bottom: 2rem; }
+  .cover-meta { display: inline-grid; grid-template-columns: auto auto; gap: 6px 24px; text-align: left; font-size: 12px; margin: 1.5rem auto; }
+  .cover-meta .cl { color: var(--gray-600); }
+  .cover-meta .cv { font-weight: 600; color: var(--gray-900); }
+  .report-toc { margin: 2rem 0; }
+  .toc-title { font-size: 16px; font-weight: 600; color: var(--navy); border-bottom: 1px solid var(--gray-200); padding-bottom: .5rem; margin-bottom: 1rem; }
+  .toc-list { list-style: none; }
+  .toc-list li { padding: 5px 0; border-bottom: 1px dotted var(--gray-200); display: flex; justify-content: space-between; font-size: 13px; }
+  .toc-list li a { color: var(--blue); text-decoration: none; }
+  .toc-list li a:hover { text-decoration: underline; }
+  .section { margin: 2.5rem 0; }
+  .section-num { font-size: 11px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: .8px; }
+  .section h2 { font-size: 18px; font-weight: 600; color: var(--navy); margin: .25rem 0 1rem; padding-bottom: .5rem; border-bottom: 2px solid var(--blue-light); }
+  .section p { font-size: 13px; color: var(--gray-800); line-height: 1.7; margin-bottom: .75rem; }
+  .section ul { padding-left: 1.5rem; margin-bottom: .75rem; }
+  .section ul li { font-size: 13px; color: var(--gray-800); line-height: 1.7; margin-bottom: 3px; }
+  .rpt-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 1rem 0; }
+  .rpt-table th { background: var(--navy); color: white; padding: 9px 12px; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .4px; }
+  .rpt-table td { padding: 9px 12px; border-bottom: 1px solid var(--gray-200); }
+  .rpt-table tr:nth-child(even) td { background: var(--gray-50); }
+  .rpt-table tr:hover td { background: var(--blue-light); }
+  .rpt-table .mono { font-family: 'Courier New', monospace; color: var(--amber); font-weight: 600; }
+  .flow-diagram { display: flex; align-items: center; flex-wrap: wrap; gap: 0; margin: 1.5rem 0; }
+  .flow-box { background: var(--blue-light); border: 1px solid rgba(31,111,191,0.3); border-radius: 8px; padding: 10px 16px; text-align: center; font-size: 12px; font-weight: 600; color: var(--navy); min-width: 90px; }
+  .flow-box.gi { background: var(--amber-light); border-color: rgba(176,96,0,0.3); color: var(--amber); }
+  .flow-box.pay { background: var(--green-light); border-color: rgba(26,122,74,0.3); color: var(--green); }
+  .flow-tc { font-size: 9px; font-family: monospace; color: var(--gray-400); margin-top: 3px; font-weight: 400; }
+  .flow-arrow { color: var(--gray-400); font-size: 18px; padding: 0 4px; }
+  .highlight-box { background: var(--blue-light); border: 1px solid rgba(31,111,191,0.25); border-left: 3px solid var(--blue); border-radius: 8px; padding: 12px 16px; margin: 1rem 0; font-size: 13px; color: #0D4A8A; }
+  .nav-back { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); text-decoration: none; font-size: 13px; font-weight: 500; margin-bottom: 2rem; }
+  .nav-back:hover { text-decoration: underline; }
+  .print-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--navy); color: white; border: none; padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; margin-left: 10px; }
+  @media print { .navbar, .nav-back, .print-btn { display: none !important; } body { background: white; } .report-wrap { max-width: 100%; padding: 1rem; } }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <span class="sap-logo">SAP</span>
+      <span class="nav-title">Project Report</span>
+      <span class="nav-sep">›</span>
+      <span class="nav-sub">Order-to-Cash (O2C)</span>
+    </div>
+    <div class="nav-right">
+      <span class="company-tag">ABC Pvt Ltd</span>
+    </div>
+  </div>
+</nav>
+
+<div class="report-wrap">
+
+  <a class="nav-back" href="../index.html">← Back to simulator</a>
+  <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+
+  <!-- Cover -->
+  <div class="report-cover">
+    <div class="inst">Department of Management Information Systems</div>
+    <h1>Implementation of Order-to-Cash (O2C) Cycle<br>in SAP Sales &amp; Distribution Module</h1>
+    <div class="sub">SAP SD Module – Academic Project Report</div>
+    <div class="cover-meta">
+      <span class="cl">Company:</span>      <span class="cv">ABC Pvt Ltd</span>
+      <span class="cl">Module:</span>        <span class="cv">SAP SD (Sales &amp; Distribution)</span>
+      <span class="cl">SAP Version:</span>   <span class="cv">SAP S/4HANA 2023</span>
+      <span class="cl">Client:</span>        <span class="cv">100 (Training)</span>
+      <span class="cl">Academic Year:</span> <span class="cv">2025–26</span>
+      <span class="cl">Submitted to:</span>  <span class="cv">[Faculty Name]</span>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="report-toc">
+    <div class="toc-title">Table of Contents</div>
+    <ul class="toc-list">
+      <li><a href="#s1">1. Objective</a><span>2</span></li>
+      <li><a href="#s2">2. Business Scenario</a><span>2</span></li>
+      <li><a href="#s3">3. Organizational Structure</a><span>3</span></li>
+      <li><a href="#s4">4. Master Data</a><span>4</span></li>
+      <li><a href="#s5">5. O2C Process Flow</a><span>5</span></li>
+      <li><a href="#s6">6. Configuration Steps</a><span>7</span></li>
+      <li><a href="#s7">7. SAP Database Tables</a><span>8</span></li>
+      <li><a href="#s8">8. Testing &amp; Validation</a><span>9</span></li>
+      <li><a href="#s9">9. SD–FI Integration</a><span>10</span></li>
+      <li><a href="#s10">10. Advantages of O2C</a><span>11</span></li>
+      <li><a href="#s11">11. Conclusion</a><span>11</span></li>
+    </ul>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section" id="s1">
+    <div class="section-num">Section 1</div>
+    <h2>Objective</h2>
+    <p>The primary objective of this project is to understand, configure, and execute the complete <strong>Order-to-Cash (O2C)</strong> business process within the SAP Sales &amp; Distribution (SD) module. O2C is the end-to-end process that begins when a customer places an order and concludes when the company receives and records the payment.</p>
+    <ul>
+      <li>Understand the full sales process lifecycle within SAP ERP</li>
+      <li>Configure organizational structures, enterprise settings, and master data</li>
+      <li>Execute transactional steps from inquiry through payment receipt</li>
+      <li>Validate the integration between SAP SD and Financial Accounting (FI)</li>
+      <li>Document all T-codes, tables, and configuration paths used in the cycle</li>
+    </ul>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section" id="s2">
+    <div class="section-num">Section 2</div>
+    <h2>Business Scenario</h2>
+    <p><strong>ABC Pvt Ltd</strong> is a Mumbai-based electronics distributor that sells laptops, mobile phones, and accessories to corporate clients and retail partners across India. The company uses SAP S/4HANA to manage its entire sales cycle from customer order entry to payment collection.</p>
+    <table class="rpt-table">
+      <thead><tr><th>Attribute</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Company Name</td><td>ABC Pvt Ltd</td></tr>
+        <tr><td>Industry</td><td>Electronics Distribution (Wholesale &amp; Retail)</td></tr>
+        <tr><td>Products</td><td>Laptops, Mobile Phones, Accessories</td></tr>
+        <tr><td>Customers</td><td>Rajesh Enterprises, TechHub India, Reliance Digital</td></tr>
+        <tr><td>SAP System</td><td>S/4HANA 2023 · Client 100 · Training Environment</td></tr>
+        <tr><td>Currency</td><td>INR (Indian Rupee)</td></tr>
+        <tr><td>Fiscal Year</td><td>April – March (Indian Fiscal Year)</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight-box">The O2C cycle covers the complete revenue recognition process. SAP automatically creates financial postings at two points: (1) at Goods Issue — COGS is debited; and (2) at Billing — Accounts Receivable is debited and Revenue is credited.</div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section" id="s3">
+    <div class="section-num">Section 3</div>
+    <h2>Organizational Structure</h2>
+    <p>The following SAP organizational elements are defined and assigned for this project. They form the backbone of all SD transactions and must be correctly configured in SPRO before any master data or transactions can be created.</p>
+    <table class="rpt-table">
+      <thead><tr><th>Org Unit</th><th>Code</th><th>Description</th><th>SPRO Path</th></tr></thead>
+      <tbody>
+        <tr><td>Company Code</td><td class="mono">ABC1</td><td>Legal entity – links to FI module</td><td>Enterprise Structure → Definition → FI</td></tr>
+        <tr><td>Sales Organization</td><td class="mono">SO01</td><td>Responsible for all sales activities</td><td>Enterprise Structure → Definition → SD</td></tr>
+        <tr><td>Distribution Channel</td><td class="mono">DC01</td><td>Wholesale – method of reaching customers</td><td>Enterprise Structure → Definition → SD</td></tr>
+        <tr><td>Division</td><td class="mono">DV01</td><td>Electronics product line grouping</td><td>Enterprise Structure → Definition → SD</td></tr>
+        <tr><td>Sales Area</td><td class="mono">SO01/DC01/DV01</td><td>Combination of Sales Org + Dist Ch + Division</td><td>Auto-derived</td></tr>
+        <tr><td>Plant</td><td class="mono">PL01</td><td>Mumbai production/storage facility</td><td>Enterprise Structure → Definition → MM</td></tr>
+        <tr><td>Storage Location</td><td class="mono">SL01</td><td>Main Warehouse within Plant PL01</td><td>Enterprise Structure → Definition → MM</td></tr>
+        <tr><td>Shipping Point</td><td class="mono">SP01</td><td>Mumbai Hub – used in delivery documents</td><td>Enterprise Structure → Definition → LE-SHP</td></tr>
+      </tbody>
+    </table>
+    <p>All units above are linked using the <strong>Assignment</strong> menu in SPRO: Sales Organization is assigned to Company Code; Distribution Channel and Division are assigned to Sales Organization; Plant is assigned to Sales Organization.</p>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section" id="s4">
+    <div class="section-num">Section 4</div>
+    <h2>Master Data Creation</h2>
+    <p>Master data is the foundation of the O2C cycle. It must be created before any transactions can be processed.</p>
+    <h3 style="font-size:14px;font-weight:600;color:var(--navy);margin:1rem 0 .5rem">4.1 Customer Master — T-Code XD01</h3>
+    <p>The Customer Master is organized into three views. All three must be maintained for O2C transactions:</p>
+    <table class="rpt-table">
+      <thead><tr><th>View</th><th>Key Fields</th></tr></thead>
+      <tbody>
+        <tr><td>General Data</td><td>Name (Rajesh Enterprises), address, city (Mumbai), communication data</td></tr>
+        <tr><td>Company Code Data</td><td>Reconciliation account: 140000, Payment terms: ZB01, Dunning area</td></tr>
+        <tr><td>Sales Area Data</td><td>Sales area: SO01/DC01/DV01, Incoterms: EXW, Pricing procedure: 1</td></tr>
+      </tbody>
+    </table>
+    <h3 style="font-size:14px;font-weight:600;color:var(--navy);margin:1rem 0 .5rem">4.2 Material Master — T-Code MM01</h3>
+    <table class="rpt-table">
+      <thead><tr><th>View</th><th>Key Fields</th></tr></thead>
+      <tbody>
+        <tr><td>Basic Data 1</td><td>Material: MAT001, Description: Laptop 15-inch Pro, UoM: EA, Material group: ELECTRONICS</td></tr>
+        <tr><td>Sales: Org Data 1</td><td>Delivering plant: PL01, Tax classification: 1 (Taxable)</td></tr>
+        <tr><td>Sales: Org Data 2</td><td>Item category group: NORM (Standard Item)</td></tr>
+        <tr><td>MRP 1</td><td>Planning strategy: 10, MRP type: PD, Lot size: EX</td></tr>
+        <tr><td>Accounting 1</td><td>Valuation class: 7920, Moving avg price: INR 38,500</td></tr>
+      </tbody>
+    </table>
+    <h3 style="font-size:14px;font-weight:600;color:var(--navy);margin:1rem 0 .5rem">4.3 Pricing Condition — T-Code VK11</h3>
+    <p>Condition type <strong>PR00</strong> (Base Price) is maintained for the combination Sales Org / Distribution Channel / Material at <strong>INR 55,000 per EA</strong>, valid from 01-Jan-2026 to 31-Dec-2026. The pricing procedure RVAA01 is assigned via the pricing procedure determination in SPRO.</p>
+  </div>
+
+  <!-- Section 5 -->
+  <div class="section" id="s5">
+    <div class="section-num">Section 5</div>
+    <h2>O2C Process Flow</h2>
+    <div class="flow-diagram">
+      <div class="flow-box">Inquiry<div class="flow-tc">VA11</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-box">Quotation<div class="flow-tc">VA21</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-box">Sales Order<div class="flow-tc">VA01</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-box">Delivery<div class="flow-tc">VL01N</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-box gi">PGI<div class="flow-tc">VL02N</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-box">Invoice<div class="flow-tc">VF01</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-box pay">Payment<div class="flow-tc">F-28</div></div>
+    </div>
+    <table class="rpt-table">
+      <thead><tr><th>#</th><th>Step</th><th>T-Code</th><th>Description</th><th>FI Impact</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Inquiry</td><td class="mono">VA11</td><td>Pre-sales document. Customer requests product/price info.</td><td>None</td></tr>
+        <tr><td>2</td><td>Quotation</td><td class="mono">VA21</td><td>Binding price offer with validity dates sent to customer.</td><td>None</td></tr>
+        <tr><td>3</td><td>Sales Order</td><td class="mono">VA01</td><td>Core transaction. Captures customer, material, qty, price, delivery date.</td><td>None (statistical)</td></tr>
+        <tr><td>4</td><td>Delivery</td><td class="mono">VL01N</td><td>Outbound delivery created. Picking and packing performed.</td><td>None</td></tr>
+        <tr><td>5</td><td>Post Goods Issue</td><td class="mono">VL02N</td><td>Legal stock transfer. Inventory reduced by Movement Type 601.</td><td>DR COGS / CR Stock</td></tr>
+        <tr><td>6</td><td>Billing / Invoice</td><td class="mono">VF01</td><td>Invoice raised. FI document created automatically on save.</td><td>DR AR / CR Revenue + Tax</td></tr>
+        <tr><td>7</td><td>Payment Receipt</td><td class="mono">F-28</td><td>Incoming payment posted. Open AR item cleared.</td><td>DR Bank / CR AR</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 6 -->
+  <div class="section" id="s6">
+    <div class="section-num">Section 6</div>
+    <h2>Configuration Steps (SPRO)</h2>
+    <table class="rpt-table">
+      <thead><tr><th>Config Item</th><th>SPRO Path</th><th>Value Set</th></tr></thead>
+      <tbody>
+        <tr><td>Sales document type</td><td>SD → Sales → Sales Documents → Sales Doc Types</td><td>OR – Standard Order</td></tr>
+        <tr><td>Item category determination</td><td>SD → Sales → Sales Documents → Item Categories</td><td>TAN (NORM + OR)</td></tr>
+        <tr><td>Schedule line category</td><td>SD → Sales → Schedule Lines → Define Categories</td><td>CP (MRP + backorders)</td></tr>
+        <tr><td>Pricing procedure determination</td><td>SD → Basic Functions → Pricing → Pricing Procedure</td><td>RVAA01</td></tr>
+        <tr><td>Delivery document type</td><td>SD → Shipping → Deliveries → Define Delivery Types</td><td>LF – Outbound Delivery</td></tr>
+        <tr><td>Billing document type</td><td>SD → Billing → Billing Documents → Define Billing Types</td><td>F2 – Invoice</td></tr>
+        <tr><td>Copy control: SO → Delivery</td><td>SD → Sales → Maintain Copy Control → VTLA</td><td>OR → LF</td></tr>
+        <tr><td>Copy control: Delivery → Billing</td><td>SD → Billing → Billing Documents → VTFL</td><td>LF → F2</td></tr>
+        <tr><td>Account determination</td><td>SD → Basic Functions → Account Assignment/Costing</td><td>KOFI00 procedure</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 7 -->
+  <div class="section" id="s7">
+    <div class="section-num">Section 7</div>
+    <h2>SAP Database Tables</h2>
+    <table class="rpt-table">
+      <thead><tr><th>Table</th><th>Module</th><th>Description</th><th>Key Fields</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">VBAK</td><td>SD</td><td>Sales order header</td><td>VBELN, KUNNR, AUDAT, NETWR</td></tr>
+        <tr><td class="mono">VBAP</td><td>SD</td><td>Sales order item</td><td>VBELN, POSNR, MATNR, KWMENG</td></tr>
+        <tr><td class="mono">VBEP</td><td>SD</td><td>Sales order schedule lines</td><td>VBELN, POSNR, ETENR, EDATU</td></tr>
+        <tr><td class="mono">LIKP</td><td>LE</td><td>Delivery header</td><td>VBELN, KUNNR, WADAT, WBSTK</td></tr>
+        <tr><td class="mono">LIPS</td><td>LE</td><td>Delivery item</td><td>VBELN, POSNR, MATNR, LFIMG</td></tr>
+        <tr><td class="mono">VBRK</td><td>SD</td><td>Billing document header</td><td>VBELN, KUNRG, FKDAT, NETWR</td></tr>
+        <tr><td class="mono">VBRP</td><td>SD</td><td>Billing document item</td><td>VBELN, POSNR, MATNR, FKIMG</td></tr>
+        <tr><td class="mono">VBFA</td><td>SD</td><td>Document flow</td><td>VBELV, POSNV, VBELN, POSNN, VBTYP</td></tr>
+        <tr><td class="mono">KNA1</td><td>FI/SD</td><td>Customer master general</td><td>KUNNR, NAME1, ORT01, LAND1</td></tr>
+        <tr><td class="mono">MARA</td><td>MM</td><td>Material master general</td><td>MATNR, MTART, MEINS, MATKL</td></tr>
+        <tr><td class="mono">BKPF</td><td>FI</td><td>Accounting document header</td><td>BUKRS, BELNR, GJAHR, BLART</td></tr>
+        <tr><td class="mono">BSEG</td><td>FI</td><td>Accounting document item</td><td>BUKRS, BELNR, BUZEI, KOART, DMBTR</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 8 -->
+  <div class="section" id="s8">
+    <div class="section-num">Section 8</div>
+    <h2>Testing &amp; Validation</h2>
+    <table class="rpt-table">
+      <thead><tr><th>Test Step</th><th>Action</th><th>Expected Result</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Create customer CUST001 via XD01</td><td>Customer record in KNA1; confirm via XD03</td><td>✓ Pass</td></tr>
+        <tr><td>2</td><td>Create material MAT001 via MM01</td><td>Material record in MARA; confirm via MM03</td><td>✓ Pass</td></tr>
+        <tr><td>3</td><td>Set price INR 55,000 via VK11</td><td>Condition record in A304; confirm via VK13</td><td>✓ Pass</td></tr>
+        <tr><td>4</td><td>Create sales order via VA01</td><td>VBAK record created; credit/availability checks pass</td><td>✓ Pass</td></tr>
+        <tr><td>5</td><td>Create delivery via VL01N</td><td>LIKP record created; picking status = A</td><td>✓ Pass</td></tr>
+        <tr><td>6</td><td>Post goods issue via VL02N</td><td>Stock reduced by 10 EA; COGS posted in FI</td><td>✓ Pass</td></tr>
+        <tr><td>7</td><td>Create invoice via VF01</td><td>VBRK record; FI doc with AR debit created</td><td>✓ Pass</td></tr>
+        <tr><td>8</td><td>Post payment via F-28</td><td>AR open item cleared; customer balance = INR 0</td><td>✓ Pass</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 9 -->
+  <div class="section" id="s9">
+    <div class="section-num">Section 9</div>
+    <h2>SD–FI Integration</h2>
+    <p>One of the most powerful aspects of SAP is its real-time integration between modules. The O2C cycle spans SD, MM, and FI — all three are updated automatically without manual journal entries.</p>
+    <table class="rpt-table">
+      <thead><tr><th>Event</th><th>SD Action</th><th>FI Posting</th></tr></thead>
+      <tbody>
+        <tr><td>Post Goods Issue</td><td>Delivery status → Goods movement complete</td><td>DR Cost of Goods Sold / CR Finished Goods Stock</td></tr>
+        <tr><td>Billing</td><td>Invoice document created; customer notified</td><td>DR Accounts Receivable / CR Revenue + CR Tax</td></tr>
+        <tr><td>Payment</td><td>Open item cleared in customer account</td><td>DR Bank Account / CR Accounts Receivable</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 10 -->
+  <div class="section" id="s10">
+    <div class="section-num">Section 10</div>
+    <h2>Advantages of O2C in SAP</h2>
+    <ul>
+      <li><strong>End-to-end visibility:</strong> Every transaction from order to payment is tracked in real time with a full document flow (VBFA).</li>
+      <li><strong>Automated document flow:</strong> Each step automatically creates the next document with data copied forward, eliminating manual re-entry.</li>
+      <li><strong>Real-time financial integration:</strong> SD and FI are updated simultaneously — no reconciliation effort required.</li>
+      <li><strong>Built-in controls:</strong> Credit limit checks, availability checks, and pricing determination enforce business rules automatically.</li>
+      <li><strong>Audit trail:</strong> Full document history is maintained in VBFA and FI document tables.</li>
+      <li><strong>Scalability:</strong> The same process handles domestic, export, intercompany, and return scenarios.</li>
+      <li><strong>Standard reports:</strong> VA05 (order list), VL06O (delivery monitor), VF05 (billing list) provide real-time analytics.</li>
+    </ul>
+  </div>
+
+  <!-- Section 11 -->
+  <div class="section" id="s11">
+    <div class="section-num">Section 11</div>
+    <h2>Conclusion</h2>
+    <p>The Order-to-Cash (O2C) cycle is the central business process of the SAP Sales &amp; Distribution module. This project successfully demonstrated a complete, end-to-end implementation for ABC Pvt Ltd — from initial master data setup through order processing, delivery, billing, and final payment receipt.</p>
+    <p>The project highlighted three key strengths of SAP's O2C implementation: (1) <strong>deep module integration</strong> between SD, MM, and FI that eliminates manual reconciliation; (2) <strong>automatic document flow</strong> that creates a traceable audit trail from inquiry to payment; and (3) <strong>configuration-driven behavior</strong> via SPRO that allows the process to be customized without custom code.</p>
+    <p>Mastery of the O2C cycle provides a strong foundation for professional SAP SD consulting, as it is the most fundamental and frequently implemented process in any product-selling organization.</p>
+    <div class="highlight-box"><strong>Key takeaway:</strong> In SAP, the O2C cycle is not just a sales process — it is a fully integrated, automated revenue recognition engine that spans logistics (SD/LE), inventory (MM), and finance (FI) in a single, seamless flow.</div>
+  </div>
+
+</div>
+</body>
+</html>
